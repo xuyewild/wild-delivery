@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T11:46:23.513Z",
+  "cipher": "AES-256-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 200000,
+  "items": [
+    {
+      "slug": "cinefolio-2",
+      "name": "CineFolio Pro 2.0（十主题交互作品集系统）",
+      "version": "v2.0",
+      "filename": "CineFolio-Pro-v2.0-买家发货包.zip",
+      "payload": "payloads/cinefolio-2.enc",
+      "bytes": 293933,
+      "encBytes": 293981,
+      "sha256": "f624147c914047dfdf760f20c9075ef367a2bfef6bc4fe549cc7f6932f8f2b85"
+    },
+    {
+      "slug": "starwish-2027",
+      "name": "StarWish 2027（6 合 1 圣诞跨年 3D 礼物生成器）",
+      "version": "v1.0",
+      "filename": "StarWish-2027-v1.0-买家发货包.zip",
+      "payload": "payloads/starwish-2027.enc",
+      "bytes": 303293,
+      "encBytes": 303341,
+      "sha256": "dd718ee82226a1fcd32a158d45aee2a512b28dd6382489a8d0dd1be22884a4c2"
+    },
+    {
+      "slug": "deckblast-1",
+      "name": "DeckBlast Pro（5 主题动态网页 PPT 系统）",
+      "version": "v1.0",
+      "filename": "DeckBlast-Pro-v1.0-买家发货包.zip",
+      "payload": "payloads/deckblast-1.enc",
+      "bytes": 122006,
+      "encBytes": 122054,
+      "sha256": "9d5b05dc546f528c49d18ccfabd6096f67ecb204b030904940c82329d63687f6"
+    },
+    {
+      "slug": "shotdeck-1",
+      "name": "ShotDeck Studio Pro（AI 导演分镜与故事板工作台）",
+      "version": "v1.0",
+      "filename": "ShotDeck-Studio-Pro-v1.0-买家发货包.zip",
+      "payload": "payloads/shotdeck-1.enc",
+      "bytes": 184336,
+      "encBytes": 184384,
+      "sha256": "38d35264c712043a263871815ca505fa9af5135d33513d02611ae4b387b3d6e1"
+    }
+  ]
+}

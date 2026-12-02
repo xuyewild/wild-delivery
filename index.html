@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Digital Studio · 正版发货提取中心</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a0f;
+      --card: rgba(16, 20, 29, 0.88);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --accent: #e5b869;
+      --accent-soft: rgba(229, 184, 105, 0.16);
+      --ok: #34d399;
+      --err: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(229, 184, 105, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(96, 165, 250, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+      line-height: 1.6;
+    }
+    main {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 184, 105, 0.35);
+    }
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 16px 0 6px;
+    }
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      background: rgba(8, 10, 15, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+    .code-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-ghost {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .meta {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .btn-primary {
+      margin-top: 18px;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #0b0d12;
+      background: linear-gradient(135deg, #f3ce88, #d9a148);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.info { background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.35); color: #bfdbfe; }
+    .status.ok { background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+    .status.err { background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.35); color: #fecdd3; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      transition: border-color 0.2s;
+    }
+    .link-card:hover { border-color: var(--accent); }
+    .link-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tips {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <span class="badge">AES-256-GCM 端到端加密发货</span>
+      <h1>正版数字产品提取中心</h1>
+      <p class="sub">所有发货包均在你的浏览器本地实时解密并校验 SHA-256 完整性，解压后双击离线使用，全程不经第三方中转。</p>
+
+      <label for="skuSelect">1. 选择已购产品版本</label>
+      <select id="skuSelect" disabled>
+        <option>正在加载产品清单…</option>
+      </select>
+
+      <div class="meta" id="metaBar">
+        <span>文件名：等待加载</span>
+        <span>大小：-</span>
+      </div>
+
+      <label for="codeInput">2. 输入订单私信中的提取码</label>
+      <div class="code-row">
+        <input id="codeInput" type="text" autocomplete="off" spellcheck="false" placeholder="例如 CF20-XXXXXX-XXXXXX-XXXXXX" />
+        <button id="toggleMaskBtn" type="button" class="btn-ghost">隐藏</button>
+      </div>
+
+      <button id="downloadBtn" type="button" class="btn-primary" disabled>验证并本地解密下载 ZIP</button>
+      <div id="statusBox" class="status"></div>
+    </section>
+
+    <section class="panel">
+      <strong style="font-size: 14px;">产品在线试玩与官方客服</strong>
+      <div class="grid">
+        <a class="link-card" href="https://xuyewild.github.io/cinefolio-pro/" target="_blank" rel="noopener">CineFolio Pro 2.0<span>10 套交互作品集</span></a>
+        <a class="link-card" href="https://xuyewild.github.io/starwish-2027/" target="_blank" rel="noopener">StarWish 2027<span>圣诞跨年 3D 礼物</span></a>
+        <a class="link-card" href="https://xuyewild.github.io/deckblast-pro/" target="_blank" rel="noopener">DeckBlast Pro<span>动态网页 PPT 5 套</span></a>
+        <a class="link-card" href="https://xuyewild.github.io/shotdeck-studio/" target="_blank" rel="noopener">ShotDeck Studio<span>AI 导演分镜工作台</span></a>
+      </div>
+      <ul class="tips">
+        <li>提取码请在下单平台的订单私信中查看（支持爱发电与闲鱼担保订单）。</li>
+        <li>若购买了 ShotDeck Studio Pro，请同步查看私信附带的独立激活密钥。</li>
+        <li>售后联系：<a href="https://ifdian.net/a/cinefoliopro" target="_blank" rel="noopener" style="color: var(--accent);">爱发电创作者主页私信</a> 或在原闲鱼订单内留言。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const MAGIC = "WDS1";
+    const ITERATIONS = 200000;
+    const skuSelect = document.getElementById("skuSelect");
+    const metaBar = document.getElementById("metaBar");
+    const codeInput = document.getElementById("codeInput");
+    const toggleMaskBtn = document.getElementById("toggleMaskBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    let manifest = null;
+
+    function setStatus(type, msg) {
+      statusBox.className = "status show " + type;
+      statusBox.textContent = msg;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "-";
+      return (bytes / 1024).toFixed(1) + " KB";
+    }
+
+    function hexDigest(buf) {
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function updateMeta() {
+      if (!manifest) return;
+      const item = manifest.items.find((x) => x.slug === skuSelect.value);
+      if (!item) return;
+      metaBar.innerHTML =
+        `<span>交付包：${item.filename}</span>` +
+        `<span>明文体积：${formatBytes(item.bytes)} · SHA-256: ${item.sha256.slice(0, 12)}…</span>`;
+    }
+
+    toggleMaskBtn.addEventListener("click", () => {
+      if (codeInput.type === "text") {
+        codeInput.type = "password";
+        toggleMaskBtn.textContent = "显示";
+      } else {
+        codeInput.type = "text";
+        toggleMaskBtn.textContent = "隐藏";
+      }
+    });
+
+    skuSelect.addEventListener("change", updateMeta);
+
+    async function init() {
+      try {
+        const res = await fetch("./manifest.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("清单加载失败: HTTP " + res.status);
+        manifest = await res.json();
+
+        skuSelect.innerHTML = manifest.items
+          .map((item) => `<option value="${item.slug}">${item.name}（${item.version}）</option>`)
+          .join("");
+
+        const params = new URLSearchParams(window.location.search);
+        const targetSku = params.get("sku");
+        if (targetSku && manifest.items.some((x) => x.slug === targetSku)) {
+          skuSelect.value = targetSku;
+        }
+        if (window.location.hash && window.location.hash.startsWith("#code=")) {
+          codeInput.value = decodeURIComponent(window.location.hash.slice(6));
+        }
+
+        skuSelect.disabled = false;
+        downloadBtn.disabled = false;
+        updateMeta();
+      } catch (err) {
+        setStatus("err", "无法读取发货清单，请刷新页面或联系卖家：" + err.message);
+      }
+    }
+
+    downloadBtn.addEventListener("click", async () => {
+      if (!manifest) return;
+      const item = manifest.items.find((x) => x.slug === skuSelect.value);
+      const code = codeInput.value.trim();
+      if (!code) {
+        setStatus("err", "请先输入订单私信里的提取码。");
+        codeInput.focus();
+        return;
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        setStatus("err", "当前浏览器环境不支持 Web Crypto 解密，请使用最新版 Chrome、Edge 或 Safari。");
+        return;
+      }
+
+      downloadBtn.disabled = true;
+      try {
+        setStatus("info", "正在拉取加密发货包…");
+        const res = await fetch("./" + item.payload);
+        if (!res.ok) throw new Error("加密包下载失败: HTTP " + res.status);
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+
+        const magicStr = new TextDecoder().decode(bytes.slice(0, 4));
+        if (magicStr !== MAGIC || bytes.length <= 48) {
+          throw new Error("加密包格式校验失败");
+        }
+
+        const salt = bytes.slice(4, 20);
+        const iv = bytes.slice(20, 32);
+        const ciphertextWithTag = bytes.slice(32);
+
+        setStatus("info", "正在浏览器本地解密并校验完整性…");
+        const baseKey = await window.crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(code),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        const aesKey = await window.crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt, iterations: ITERATIONS, hash: "SHA-256" },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+
+        let decrypted;
+        try {
+          decrypted = await window.crypto.subtle.decrypt(
+            { name: "AES-GCM", iv, tagLength: 128 },
+            aesKey,
+            ciphertextWithTag
+          );
+        } catch {
+          throw new Error("AUTH_FAILED");
+        }
+
+        const hashHex = hexDigest(await window.crypto.subtle.digest("SHA-256", decrypted));
+        if (hashHex !== item.sha256) {
+          throw new Error("文件完整性校验不匹配，请联系卖家补发。");
+        }
+
+        const blob = new Blob([decrypted], { type: "application/zip" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = item.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+        setStatus("ok", `解密成功！已开始下载 ${item.filename}（SHA-256 校验通过，请电脑解压后使用）。`);
+      } catch (err) {
+        if (err.message === "AUTH_FAILED") {
+          setStatus("err", "提取码无效，请核对订单私信。");
+        } else {
+          setStatus("err", err.message || "解密失败，请稍后重试。");
+        }
+      } finally {
+        downloadBtn.disabled = false;
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
